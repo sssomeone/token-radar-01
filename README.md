@@ -1,8 +1,24 @@
-# Token Radar — token-radar-01
+# token-radar-01
 
-A token launch radar: it reads a sealed DefiLlama snapshot of 758 protocols, ranks the
-pre-token ones by an implied value the model derives from the snapshot's own figures, and gives
-every ranked protocol a concrete farm plan. Static dashboard, no network, no framework.
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/sssomeone/token-radar-01/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/sssomeone/token-radar-01/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
+A token launch radar: it reads a sealed DefiLlama snapshot of 758 protocols, ranks the pre-token ones by an implied value the model derives from the snapshot's own figures, and gives every ranked protocol a concrete farm plan. Static dashboard, no network, no framework.
+
+## Run it
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input <path to snapshot.json>
+```
+
+Node 22.18 or later, standard library only. The program writes `out/board.json`,
+`out/data.js`, `out/dashboard/`, `out/screenshots/` and `out/dossier.json`, and runs
+deterministically: two runs write the same bytes.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=sssomeone&utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards</sub>
 
 ## The model (radar-2)
 
@@ -38,16 +54,6 @@ chain sets the gas (Ethereum ≈ $8 a transaction, rollups ≈ $0.50, Solana ≈
 the capital ($50–$250), age sets the hold (30–60 days). Each step states what it costs and how
 long it takes. The dashboard renders the plan `board.json` itself carries; `main.ts` checks
 the two agree before the dossier is written.
-
-## Run it
-
-```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input <path to snapshot.json>
-```
-
-Node 22.18 or later, standard library only. The program writes `out/board.json`,
-`out/data.js`, `out/dashboard/`, `out/screenshots/` and `out/dossier.json`, and runs
-deterministically: two runs write the same bytes.
 
 ## Files
 
